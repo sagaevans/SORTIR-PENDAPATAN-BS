@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rekap Data Penjualan</title>
+    <style>
+        body { font-family: Arial, sans-serif; background-color: #f4f7f6; margin: 0; padding: 30px; display: flex; flex-direction: column; align-items: center; }
+        .container { background: white; padding: 30px; border-radius: 8px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); width: 100%; max-width: 1000px; }
+        .header { display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #eee; padding-bottom: 15px; margin-bottom: 25px; }
+        h2 { color: #333; margin: 0; }
+        .btn-admin { background-color: #ff9800; color: white; padding: 10px 15px; border-radius: 4px; text-decoration: none; font-weight: bold; }
+        .btn-admin:hover { background-color: #e68a00; }
+        .file-input-wrapper { text-align: center; margin: 20px 0; }
+        input[type="file"] { border: 2px dashed #ccc; padding: 30px; width: 100%; box-sizing: border-box; cursor: pointer; background: #fafafa;}
+        button.primary-btn { background-color: #4CAF50; color: white; padding: 15px; border: none; border-radius: 4px; cursor: pointer; font-size: 16px; font-weight: bold; width: 100%; transition: 0.3s; }
+        button.primary-btn:hover { background-color: #45a049; }
+        button.primary-btn:disabled { background-color: #cccccc; cursor: not-allowed; }
+        #resultSection { display: none; margin-top: 30px; border-top: 2px solid #ddd; padding-top: 20px; }
+        #downloadBtn { background-color: #008CBA; color: white; padding: 12px 20px; border: none; border-radius: 4px; cursor: pointer; margin-bottom: 15px; font-weight: bold; font-size: 14px;}
+        #downloadBtn:hover { background-color: #007399; }
+        .table-container { overflow-x: auto; max-height: 500px; border: 1px solid #ddd;}
+        table { width: 100%; border-collapse: collapse; font-size: 12px; white-space: nowrap; }
+        th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+        th { background-color: #f2f2f2; position: sticky; top: 0; }
+        .row-subtotal { background-color: #f9f9f9; font-weight: bold; }
+        .row-grandtotal { background-color: #ffeeb6; font-weight: bold; font-size: 13px; }
+        #status { margin-top: 15px; font-weight: bold; text-align: center; }
+    </style>
+    <script src="https://cdn.sheetjs.com/xlsx-latest/package/dist/xlsx.full.min.js"></script>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <h2>📊 Alat Rekap Data Penjualan</h2>
+        <a href="admin.html" class="btn-admin">⚙️ Edit Database Kategori</a>
+    </div>
+    
+    <div class="file-input-wrapper">
+        <input type="file" id="fileUpload" accept=".xlsx, .xls, .csv" />
+    </div>
+    
+    <button id="processBtn" class="primary-btn" disabled>Proses & Ekstrak Data</button>
+    <div id="status"></div>
+
+    <div id="resultSection">
+        <button id="downloadBtn">⬇️ Download File Excel (.xlsx)</button>
+        <div class="table-container" id="tableContainer"></div>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
